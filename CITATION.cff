@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite this version of the dataset when using these data."
+type: dataset
+title: "PhononBench-SSCHA"
+authors:
+  - family-names: Gao
+    given-names: Ze-Feng
+    affiliation: "School of Physics, Renmin University of China, Beijing, China"
+  - family-names: Wang
+    given-names: Lei
+    affiliation: "Institute of Physics, Chinese Academy of Sciences, Beijing, China"
+  - family-names: Lu
+    given-names: Zhong-Yi
+    affiliation: "School of Physics, Renmin University of China, Beijing, China"
+version: "1.0.0"
+url: "https://github.com/zfgao66/PhononBench-SSCHA/releases/tag/v1.0.0"
+repository-code: "https://github.com/zfgao66/PhononBench-SSCHA"
+keywords:
+  - hydrides
+  - anharmonic phonons
+  - SSCHA
+  - high pressure
+  - superconductivity

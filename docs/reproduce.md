@@ -1,0 +1,71 @@
+# Reproducing the results
+
+Use the [v1.0.0 repository snapshot](https://github.com/zfgao66/PhononBench-SSCHA/tree/v1.0.0) with the matching [release](https://github.com/zfgao66/PhononBench-SSCHA/releases/tag/v1.0.0). This guide describes the published filenames. Some archive notes refer to working figure numbers or to the original local filenames. Use the structure ID, pressure, potential, sampling protocol and geometry hash to join records.
+
+## Choose a subset
+
+From the root of the repository, use Python 3.10 or newer. The downloader uses the standard library, writes ZIP files to `downloads/` and verifies each against [the manifest](../data-manifest.json). It does not extract archives or execute downloaded files. An existing file must match the expected checksum. Move any mismatched copy aside before retrying.
+
+```bash
+python scripts/download.py --list
+python scripts/download.py --group catalog --group example
+python scripts/download.py --group core
+python scripts/download.py --group core --check
+```
+
+Use `--dir PATH` to change the destination. For a single archive use `--file PBE-SSCHA.zip`. The `--all` option transfers 10,402,638,692 bytes before extraction. The same digests are in [SHA256SUMS.txt](../SHA256SUMS.txt).
+
+| Group | Approximate size | Use |
+| --- | ---: | --- |
+| `core` | 554 MiB | 549 benchmark tasks, input probes, reference data and fitted coefficients |
+| `example` | 9.8 MiB | Run a saved force probe through the fitted correction |
+| `catalog` | 1.4 MiB | CIFs, frequencies, pressure-resolved scores and local PBE tests |
+| `forces` | 3,020 MiB | Supporting benchmark force ensembles, controls and path calculations |
+| `generation` | 322 MiB | High-pressure SuperconGNN and two rounds of InvDesFlow-AL |
+| `screening` | 4,084 MiB | Seven screening partitions, input structures, competing phases, pressure readouts and the catalog |
+| `validation` | 1,339 MiB | Binary transfer, explicit 5M calculations and PBE force calculations |
+| `pressure` | 593 MiB | Pressure controls, mode tests and the catalog |
+
+Groups share some files. The downloader checks each unique file only once per invocation.
+
+## Benchmark and model
+
+1. To preview a single Γ task, install NumPy and run `python scripts/read_example.py` from this repository. All inputs for this example reside in `examples/`.
+2. Extract `PhononBench-SSCHA.zip` into an empty directory. Run `python verify.py` there with NumPy installed. It checks 1,839 file digests, reconstructs the regression and checks all 549 tasks. For the 99 converged dispersion tasks the harmonic and corrected mean absolute errors are 1.6721 and 0.8579 THz, respectively. Keep missing references separate from signs of curvature.
+3. For a model prediction, extract `PhononBench-SSCHA-model.zip` separately. Follow `requirements-cpu.txt` and run `python src/predict.py --case CaNap300_5M` from its root. Saved forces let this example run on a CPU.
+4. For the full benchmark ensembles extract `Benchmark-support.zip`, `Benchmark-ensembles.zip` and `Benchmark-path-ensembles.zip` into **one empty directory**. The paths of the three parts are disjoint. Follow the included environment notes and run `python src/check_release.py --strict` there. `FULL-SHA256SUMS.txt` covers the merged calculation files.
+
+## Screening and physical checks
+
+For a direct cross-check leave the downloaded ZIP files intact and run from the repository root.
+
+```bash
+python scripts/download.py --group screening
+python scripts/verify_screening.py
+```
+
+The verifier checks 2,276 records, links the separate geometry and pressure tables, and matches the generated, substitution and local PBE rows to the CIFs. The optional `--quick` skips the full scan of unused archive members. Pass `--dir PATH` if you changed the download directory. Use a regular Python interpreter with assertions enabled.
+
+For the following checks extract each ZIP into a separate writable directory unless the archive documentation specifies a shared root. Use the requirements or environment file in that archive and run from its root. Python 3.12 was used for the stored-output checks.
+
+| Archive | Starting point |
+| --- | --- |
+| InvDesFlow-AL-Hydrides | `python replay_generation.py` checks first-round proposals and the generation index. |
+| InvDesFlow-AL-round2 | `python verify_active.py` checks the frozen inputs, selection and generated records. |
+| SuperconGNN-HP | See `README.md` for the WC and JLU training protocols and saved predictions. |
+| Pressure-readouts | `python replay_scores.py` evaluates the stored graph features. |
+| Search-inputs and Competition | Use the shared paths described in the Competition README to reconstruct the restricted hull. |
+| SSCHA-binary-validation | `python repro/replay.py` reproduces the binary transfer and local validation tests. |
+| 5M-SSCHA | See its README for explicit variational calculations, including the shared inputs from Search-inputs. |
+| PBE-SSCHA | `python check_completed.py --strict` checks completed estimates and preserves the record of incomplete runs. |
+| Pressure-series and Mode-tests | Start with their READMEs for pressure dependence and force resampling. Each has its own replay directory layout. |
+
+WC and JLU estimates depend on the structure supplied to each readout. Report the geometry ID and pressure with each value. A result at one wave vector has local scope. The pressure series can contain several evaluations of the same ordering.
+
+## Provenance and reuse
+
+The generator builds on [Han et al., InvDesFlow-AL](https://doi.org/10.1038/s41524-025-01830-z). The frozen tensors are a subset of [Xiao-Qi Han's deposited checkpoint](https://doi.org/10.5281/zenodo.15469341) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The additional weights were adapted on hydride data and structural feedback. The two generation archives include attribution in `SOURCES.md`, source and revision records in `upstream.json`, and `fetch_pinned.py` for inputs needed for a fresh generator run. The saved-output checks above do not need to fetch those files.
+
+Administrative identifiers and machine-specific paths were removed from public computation records. The affected inventories and their original and public checksums are recorded in `publication_changes.json` or `forecast_publication_changes.json` where applicable. Numerical arrays, crystal structures and physical settings were preserved.
+
+The study tables, fitted parameters, analysis code and force records are provided for inspection and reproduction. Upstream data, software and pretrained models retain their own terms. No blanket license is assigned to the collection.

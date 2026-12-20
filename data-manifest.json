@@ -1,0 +1,195 @@
+{
+  "name": "PhononBench-SSCHA",
+  "version": "v1.0.0",
+  "release": "https://github.com/zfgao66/PhononBench-SSCHA/releases/tag/v1.0.0",
+  "archives": [
+    {
+      "name": "5M-SSCHA.zip",
+      "bytes": 1265760717,
+      "sha256": "7c66aa4b34f6b9a7d0960ec4a0d4983e8c88d3acacf193998b32b9c519464f18",
+      "url": "https://github.com/zfgao66/PhononBench-SSCHA/releases/download/v1.0.0/5M-SSCHA.zip"
+    },
+    {
+      "name": "Benchmark-ensembles.zip",
+      "bytes": 691315729,
+      "sha256": "f6a4f2d313818e698ea4bf5827aeaf9b928e7a1bd42b3c02b8ffeb9df23bbfe4",
+      "url": "https://github.com/zfgao66/PhononBench-SSCHA/releases/download/v1.0.0/Benchmark-ensembles.zip"
+    },
+    {
+      "name": "Benchmark-path-ensembles.zip",
+      "bytes": 1461586462,
+      "sha256": "d85721456c121b096d82427c5138cc3ddec4ac7a2bb4f0d2f19a825f82faddc5",
+      "url": "https://github.com/zfgao66/PhononBench-SSCHA/releases/download/v1.0.0/Benchmark-path-ensembles.zip"
+    },
+    {
+      "name": "Benchmark-support.zip",
+      "bytes": 1013335267,
+      "sha256": "b9394f849eb7c985331e81415294c4698790d1a7e89eb5b93e7a2327c1e8b21a",
+      "url": "https://github.com/zfgao66/PhononBench-SSCHA/releases/download/v1.0.0/Benchmark-support.zip"
+    },
+    {
+      "name": "Competition.zip",
+      "bytes": 5729405,
+      "sha256": "f0ffd02c92aacc9210babc3cde9cb36fb94dfef06dd0e802925767f17d60f55e",
+      "url": "https://github.com/zfgao66/PhononBench-SSCHA/releases/download/v1.0.0/Competition.zip"
+    },
+    {
+      "name": "InvDesFlow-AL-Hydrides.zip",
+      "bytes": 161434948,
+      "sha256": "f32a3655958e9969221d3a7461b89eff6fab0f0ab1a77142cd435298d4b102b3",
+      "url": "https://github.com/zfgao66/PhononBench-SSCHA/releases/download/v1.0.0/InvDesFlow-AL-Hydrides.zip"
+    },
+    {
+      "name": "InvDesFlow-AL-round2.zip",
+      "bytes": 157010783,
+      "sha256": "6e3543e30e215e604d9bb9962eced82d81a2930ce908afdea7ca9227749ff383",
+      "url": "https://github.com/zfgao66/PhononBench-SSCHA/releases/download/v1.0.0/InvDesFlow-AL-round2.zip"
+    },
+    {
+      "name": "Material-catalog.zip",
+      "bytes": 1437097,
+      "sha256": "512a095dd22c9d3274264721ca9cc9fd5f07ade337507af3964d8599f86919c3",
+      "url": "https://github.com/zfgao66/PhononBench-SSCHA/releases/download/v1.0.0/Material-catalog.zip"
+    },
+    {
+      "name": "Mode-tests.zip",
+      "bytes": 316872696,
+      "sha256": "8268b1fe243de2432567ed4c68296491cf3e27f6be7550c1500b038c06f83ccc",
+      "url": "https://github.com/zfgao66/PhononBench-SSCHA/releases/download/v1.0.0/Mode-tests.zip"
+    },
+    {
+      "name": "PBE-SSCHA.zip",
+      "bytes": 81730906,
+      "sha256": "44429d99252dfd0f394087c6f6d654f44365a306822185c0e638618c36ca9188",
+      "url": "https://github.com/zfgao66/PhononBench-SSCHA/releases/download/v1.0.0/PBE-SSCHA.zip"
+    },
+    {
+      "name": "PhononBench-SSCHA-model.zip",
+      "bytes": 10256788,
+      "sha256": "c109a000e27f0329f1747bb44f067cde3278b57520c1ed9ae3476e1affbaf200",
+      "url": "https://github.com/zfgao66/PhononBench-SSCHA/releases/download/v1.0.0/PhononBench-SSCHA-model.zip"
+    },
+    {
+      "name": "PhononBench-SSCHA.zip",
+      "bytes": 581010760,
+      "sha256": "2ecdb3add9c55a42c790ef43c7a9890ffab63c23972e9d5a036d353b41c2c74f",
+      "url": "https://github.com/zfgao66/PhononBench-SSCHA/releases/download/v1.0.0/PhononBench-SSCHA.zip"
+    },
+    {
+      "name": "Pressure-readouts.zip",
+      "bytes": 13664427,
+      "sha256": "ccf1c3c44399f49eb5ee18f7bf88ec07874d092aef2a36e3da21741083c98c61",
+      "url": "https://github.com/zfgao66/PhononBench-SSCHA/releases/download/v1.0.0/Pressure-readouts.zip"
+    },
+    {
+      "name": "Pressure-series.zip",
+      "bytes": 303915685,
+      "sha256": "65b54c285007e21972188812dac18b89405105979c563dd997f30316f3aa153e",
+      "url": "https://github.com/zfgao66/PhononBench-SSCHA/releases/download/v1.0.0/Pressure-series.zip"
+    },
+    {
+      "name": "Screen-A.zip",
+      "bytes": 498605708,
+      "sha256": "bd1198e751919740d1257d1f48bab43e9607dc9ad1e75ba373c58987fd089963",
+      "url": "https://github.com/zfgao66/PhononBench-SSCHA/releases/download/v1.0.0/Screen-A.zip"
+    },
+    {
+      "name": "Screen-B.zip",
+      "bytes": 392875115,
+      "sha256": "d3da6dabafbc3f42bcc4944cad1915240de2df33039ea65eef60034cd9393bc9",
+      "url": "https://github.com/zfgao66/PhononBench-SSCHA/releases/download/v1.0.0/Screen-B.zip"
+    },
+    {
+      "name": "Screen-C.zip",
+      "bytes": 807532637,
+      "sha256": "1e1a08c8c63f296fe527500babb5fd8e663d61e0284b3900ed45ed4a18d85b5a",
+      "url": "https://github.com/zfgao66/PhononBench-SSCHA/releases/download/v1.0.0/Screen-C.zip"
+    },
+    {
+      "name": "Screen-D.zip",
+      "bytes": 823354580,
+      "sha256": "2b2a17510594a0a0cfab7a57cbb6f203f6d98f65bed150adf63732d7109e807f",
+      "url": "https://github.com/zfgao66/PhononBench-SSCHA/releases/download/v1.0.0/Screen-D.zip"
+    },
+    {
+      "name": "Screen-E.zip",
+      "bytes": 1124047519,
+      "sha256": "d3307cf4e71ca7ccd716125a5e797b5a98bb53535622c59d553446e5c677adaa",
+      "url": "https://github.com/zfgao66/PhononBench-SSCHA/releases/download/v1.0.0/Screen-E.zip"
+    },
+    {
+      "name": "Screen-F.zip",
+      "bytes": 594760221,
+      "sha256": "d946cfeabc2fcf9dc2fbaeb342cbfac84dd06b43ebc54a208364dbfe6916ecb1",
+      "url": "https://github.com/zfgao66/PhononBench-SSCHA/releases/download/v1.0.0/Screen-F.zip"
+    },
+    {
+      "name": "Screen-G.zip",
+      "bytes": 6524230,
+      "sha256": "ee1c7a1b1af8e97d1634406edcaa1f74a7d8b4e74432dcfd0e11862fe21d3ec6",
+      "url": "https://github.com/zfgao66/PhononBench-SSCHA/releases/download/v1.0.0/Screen-G.zip"
+    },
+    {
+      "name": "Search-inputs.zip",
+      "bytes": 13654339,
+      "sha256": "1644f6fd00dd2eb10c80788801c6a15d9f9c165f063388d68b4d5e4a6db0d48f",
+      "url": "https://github.com/zfgao66/PhononBench-SSCHA/releases/download/v1.0.0/Search-inputs.zip"
+    },
+    {
+      "name": "SSCHA-binary-validation.zip",
+      "bytes": 56983666,
+      "sha256": "d5cd02e8d7b4e920f7f3b08c9a91dc2343ff3152541f6603028cd752ff6ab3d2",
+      "url": "https://github.com/zfgao66/PhononBench-SSCHA/releases/download/v1.0.0/SSCHA-binary-validation.zip"
+    },
+    {
+      "name": "SuperconGNN-HP.zip",
+      "bytes": 19239007,
+      "sha256": "8db670ad953fb477cf5b2b576ab52d6586eb4de0379f1f6fa99bdccf413c5c39",
+      "url": "https://github.com/zfgao66/PhononBench-SSCHA/releases/download/v1.0.0/SuperconGNN-HP.zip"
+    }
+  ],
+  "groups": {
+    "core": [
+      "PhononBench-SSCHA.zip"
+    ],
+    "example": [
+      "PhononBench-SSCHA-model.zip"
+    ],
+    "catalog": [
+      "Material-catalog.zip"
+    ],
+    "forces": [
+      "Benchmark-support.zip",
+      "Benchmark-ensembles.zip",
+      "Benchmark-path-ensembles.zip"
+    ],
+    "generation": [
+      "SuperconGNN-HP.zip",
+      "InvDesFlow-AL-Hydrides.zip",
+      "InvDesFlow-AL-round2.zip"
+    ],
+    "screening": [
+      "Material-catalog.zip",
+      "Search-inputs.zip",
+      "Competition.zip",
+      "Pressure-readouts.zip",
+      "Screen-A.zip",
+      "Screen-B.zip",
+      "Screen-C.zip",
+      "Screen-D.zip",
+      "Screen-E.zip",
+      "Screen-F.zip",
+      "Screen-G.zip"
+    ],
+    "validation": [
+      "SSCHA-binary-validation.zip",
+      "5M-SSCHA.zip",
+      "PBE-SSCHA.zip"
+    ],
+    "pressure": [
+      "Material-catalog.zip",
+      "Pressure-series.zip",
+      "Mode-tests.zip"
+    ]
+  }
+}
