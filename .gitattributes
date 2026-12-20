@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.npz -text
+*.cif -text
+*.zip -text
