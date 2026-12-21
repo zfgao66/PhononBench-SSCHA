@@ -25,3 +25,13 @@ Join `all_structures.csv` and `all_scores.csv` on `uid`. The shorter tables use 
 The PBE table has 25 catalog and comparison rows plus 9 reference rows. A row resolves a particular geometry, wave vector, cell and electronic sampling. Several rows may refer to the same material. Use the paired intervals rather than the sign of a single point estimate. WC and JLU estimates in the PBE table use the PBE-relaxed geometry. In the generated table they use the screening geometry.
 
 The LiH₆ series contains 25 pressure points of one cubic ordering. The 128-pair pool includes the initial 32 pairs. The 96-pair check contains only the three subsequent batches. The replacement pool adds a different 32-pair batch to those 96. The two 128-pair pools share samples. The original screen retains its initial classification.
+
+## Frequencies at a specified wave vector
+
+[Candidate frequencies](../screening/candidate_frequencies.csv) joins one row per generated structure to the transition-temperature predictors, the original harmonic minimum and the subsequent phonon calculations. The field `model_at_harmonic_q_THz` is the predicted lowest signed frequency at `harmonic_q`. The column `corrected_min_THz` minimizes over the entire original set of wave vectors. They may differ substantially if the minimum moves.
+
+The fields beginning `sscha0` and `sscha1` refer to independent fixed-centroid runs with 1024 and 2048 final configurations. Those starting `sschaC` use relaxed centroids with 2048 final configurations. The suffixes `cross_q_THz` and `ordinary_q_THz` refer to the harmonic minimum wave vector. Suffixes ending `min_THz` refer to the minimum over the sampled path and mesh. A blank denotes an unavailable result. The sampling grid interpolates the eight commensurate sectors of the 5M calculation. The separate commensurate K calculation of KYH₁₉ appears in [the mode data](../data/figures/KYH19_K.csv).
+
+## Harmonic subspaces
+
+[Zone-center sectors](../benchmark/gamma_sectors.csv) includes all 104 harmonically rejected external records with converged 5M references. Diagonalize the harmonic matrix after removing rigid translations. Partition its eigenvectors at the −0.10 THz threshold. For each SSCHA matrix, calculate the minimum signed frequency in the original rejected subspace (`soft`), its orthogonal complement (`complement`), and the full space. A `mixing` case passes both restricted tests but fails in the full space. For labels, check the full result first. If it fails, the order of testing is soft, complement, mixing. The `cross` and `ordinary` prefixes distinguish the products used in the cubic response.

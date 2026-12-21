@@ -86,6 +86,39 @@ class PaperTests(unittest.TestCase):
         small = [r["id"] for r in rows if float(r["corrected_min_THz"]) <= 0]
         self.assertEqual(small, ["G0633"])
 
+    def test_harmonic_subspaces(self):
+        from phononbench_sscha.gamma import split
+
+        h = np.diag([-4.0, 3.0])
+        f = np.array([[1.0, 2.0], [2.0, 1.0]])
+        n, a, b, c, group = split(h, f)
+        self.assertEqual((n, a, b, c, group), (1, 1.0, 1.0, -1.0, "mixing"))
+        with (ROOT / "benchmark/gamma_sectors.csv").open(encoding="utf8") as src:
+            rows = list(csv.DictReader(src))
+        self.assertEqual(len(rows), 104)
+        self.assertEqual(sum(r["cross_classification"] == "mixing" for r in rows), 5)
+        self.assertEqual(sum(r["cross_classification"] == "pass" for r in rows), 47)
+
+    def test_candidate_wave_vectors(self):
+        with (ROOT / "screening/candidate_frequencies.csv").open(
+            encoding="utf8"
+        ) as src:
+            rows = {r["id"]: r for r in csv.DictReader(src)}
+        self.assertEqual(len(rows), 82)
+        self.assertEqual(sum(bool(r["sscha0_N"]) for r in rows.values()), 72)
+        self.assertEqual(sum(bool(r["sscha1_N"]) for r in rows.values()), 45)
+        for r in rows.values():
+            self.assertGreaterEqual(
+                float(r["model_at_harmonic_q_THz"]) + 1e-6,
+                float(r["corrected_min_THz"]),
+            )
+        self.assertAlmostEqual(
+            float(rows["N02011"]["model_at_harmonic_q_THz"]), 5.529, places=3
+        )
+        self.assertAlmostEqual(
+            float(rows["N02011"]["corrected_min_THz"]), 0.230, places=3
+        )
+
     def test_figure_1(self):
         with (ROOT / "benchmark/index.csv").open(encoding="utf8") as f:
             rows = [r for r in csv.DictReader(f) if r["subset"] == "external"]

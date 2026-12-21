@@ -5,9 +5,11 @@ import hashlib
 import json
 import re
 import sys
-import tempfile
+import time
+from http.client import HTTPException
 from pathlib import Path
 from urllib.error import URLError
+from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -49,28 +51,84 @@ def fetch(item, folder, check_only):
         return
     folder.mkdir(parents=True, exist_ok=True)
     print(f"Downloading {target.name} ({item['bytes'] / BLOCK:.1f} MiB)", flush=True)
-    request = Request(item["url"], headers={"User-Agent": "PhononBench-SSCHA/1.0.0"})
-    partial = None
-    try:
-        with urlopen(request, timeout=120) as response:
-            if response.status != 200 or not response.url.startswith("https://"):
-                raise ValueError(f"Unexpected response for {target.name}")
-            with tempfile.NamedTemporaryFile(
-                dir=folder, suffix=".part", delete=False
-            ) as out:
-                partial = Path(out.name)
-                while block := response.read(BLOCK):
-                    if out.write(block) != len(block) or out.tell() > item["bytes"]:
-                        raise ValueError(f"Unexpected length for {target.name}")
-        verify_file(partial, item)
-        if target.exists():
-            verify_file(target, item)
+    partial = folder / f".{target.name}.{item['sha256'][:12]}.part"
+    if partial.is_symlink() or (partial.exists() and not partial.is_file()):
+        raise OSError(f"Unsafe partial file for {target.name}")
+    total = item["bytes"]
+    offset = partial.stat().st_size if partial.exists() else 0
+    if offset > total:
+        raise ValueError(f"Invalid size. Check partial file {partial}")
+    if offset:
+        print(f"Resuming at {offset / BLOCK:.1f} MiB", flush=True)
+    attempts = 0
+    while offset < total:
+        end = min(offset + 32 * BLOCK, total) - 1
+        request = Request(
+            item["url"],
+            headers={
+                "User-Agent": "PhononBench-SSCHA/1.0.1",
+                "Range": f"bytes={offset}-{end}",
+                "Accept-Encoding": "identity",
+            },
+        )
+        before = offset
+        try:
+            with urlopen(request, timeout=120) as response:
+                location = urlparse(response.url)
+                if location.scheme != "https" or not (
+                    location.hostname == "github.com"
+                    or (location.hostname or "").endswith(".githubusercontent.com")
+                ):
+                    raise ValueError(f"Unexpected download host for {target.name}")
+                if response.status == 206:
+                    span = response.headers.get("Content-Range", "")
+                    if span != f"bytes {offset}-{end}/{total}":
+                        raise ValueError(f"Unexpected range for {target.name}")
+                elif response.status == 200 and offset == 0:
+                    end = total - 1
+                else:
+                    raise ValueError(
+                        f"Expected a byte-range response for {target.name}"
+                    )
+                if (
+                    int(response.headers.get("Content-Length", end - offset + 1))
+                    != end - offset + 1
+                ):
+                    raise ValueError(f"Unexpected size for {target.name}")
+                with partial.open("ab") as out:
+                    if out.tell() != offset:
+                        raise OSError(f"The partial file for {target.name} has changed")
+                    while offset <= end:
+                        block = response.read(min(BLOCK, end + 1 - offset))
+                        if not block:
+                            break
+                        if out.write(block) != len(block):
+                            raise OSError(f"Could not write {target.name}")
+                        offset += len(block)
+        except (URLError, HTTPException, TimeoutError, ConnectionError):
+            offset = partial.stat().st_size if partial.exists() else 0
+        if offset == before:
+            attempts += 1
+            if attempts >= 5:
+                raise OSError(
+                    f"Download interrupted at {offset} bytes. Re-run the command to resume {target.name}."
+                )
+            time.sleep(2 ** (attempts - 1))
         else:
-            partial.replace(target)
-        print("Verified", target.name, flush=True)
-    finally:
-        if partial is not None:
-            partial.unlink(missing_ok=True)
+            attempts = 0
+            if total > 32 * BLOCK:
+                print(f"  {offset / BLOCK:.1f} / {total / BLOCK:.1f} MiB", flush=True)
+    try:
+        verify_file(partial, item)
+    except ValueError as problem:
+        raise ValueError(
+            f"{problem}. Inspect or move {partial} before retrying."
+        ) from problem
+    if target.exists():
+        verify_file(target, item)
+    else:
+        partial.replace(target)
+    print("Verified", target.name, flush=True)
 
 
 def main():

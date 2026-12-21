@@ -27,6 +27,8 @@ python -m unittest discover -s tests -v
 
 在 300 GPa 的 207 个独立 Γ 点任务中，191 个有收敛参考。通过 SSCHA 判据的 133 个结构里，有 47 个被谐波筛掉，涉及 41 种金属对。这一比例只对应这个结构族的 Γ 点。色散组的 99 个收敛任务来自 168 个谐波未通过的结构，其中 92 个也在 Γ 点组中。两组不可相加。
 
+[原虚频波矢对照](../screening/candidate_frequencies.csv)给出 82 条候选记录。带有 `sscha0`、`sscha1` 和 `sschaC` 前缀的列分别对应 1024 构型固定质心、2048 构型固定质心和 2048 构型弛豫质心。空值表示缺少该结果。KYH₁₉ 表中 K 点取自插值，另有三倍胞[直接计算](../data/figures/KYH19_K.csv)。在[Γ 点子空间表](../benchmark/gamma_sectors.csv)中，`mixing` 表示两个对角分块分别通过，但完整矩阵仍有虚频。当前版本的下载命令支持断点续传，重复运行同一命令即可。
+
 ## 先按研究问题选文件
 
 - **查候选材料和预测温度**　从[生成结构表](../screening/generated.csv)、[原型替换表](../screening/substitutions.csv)和 [PBE 波矢表](../screening/pbe_wavevectors.csv)开始。下载[材料清单与 CIF](https://github.com/zfgao66/PhononBench-SSCHA/releases/download/v1.0.0/Material-catalog.zip)后，通过表内的 `cif_in_catalog` 定位结构，用 `cif_sha256` 核对几何构型。

@@ -1,10 +1,10 @@
 # Reproducing the results
 
-Use the [v1.0.0 repository snapshot](https://github.com/zfgao66/PhononBench-SSCHA/tree/v1.0.0) with the matching [release](https://github.com/zfgao66/PhononBench-SSCHA/releases/tag/v1.0.0). This guide describes the published filenames. Some archive notes refer to working figure numbers or to the original local filenames. Use the structure ID, pressure, potential, sampling protocol and geometry hash to join records.
+Use the current checkout with the [v1.0.0 data release](https://github.com/zfgao66/PhononBench-SSCHA/releases/tag/v1.0.0). This guide describes the published filenames. Some archive notes refer to working figure numbers or to the original local filenames. Use the structure ID, pressure, potential, sampling protocol and geometry hash to join records.
 
 ## Choose a subset
 
-From the root of the repository, use Python 3.10 or newer. The downloader uses the standard library, writes ZIP files to `downloads/` and verifies each against [the manifest](../data-manifest.json). It does not extract archives or execute downloaded files. An existing file must match the expected checksum. Move any mismatched copy aside before retrying.
+From the root of the repository, use Python 3.10 or newer. The downloader uses the standard library, writes ZIP files to `downloads/` and verifies each against [the manifest](../data-manifest.json). It does not extract archives or execute downloaded files. An existing file must match the expected checksum. Move any mismatched copy aside before retrying. Version 1.0.0 of the data remains unchanged. The current downloader resumes interrupted transfers from hidden `.part` files in that directory. Repeat the command to continue, and allow only one download per destination file.
 
 ```bash
 python scripts/download.py --list
@@ -69,3 +69,15 @@ The generator builds on [Han et al., InvDesFlow-AL](https://doi.org/10.1038/s415
 Administrative identifiers and machine-specific paths were removed from public computation records. The affected inventories and their original and public checksums are recorded in `publication_changes.json` or `forecast_publication_changes.json` where applicable. Numerical arrays, crystal structures and physical settings were preserved.
 
 The study tables, fitted parameters, analysis code and force records are provided for inspection and reproduction. Upstream data, software and pretrained models retain their own terms. No blanket license is assigned to the collection.
+
+## Additional checks in the current checkout
+
+```bash
+python scripts/download.py --group core
+python -m phononbench_sscha.gamma
+python scripts/download.py --group screening
+python scripts/download.py --file 5M-SSCHA.zip
+python scripts/candidate_frequencies.py
+```
+
+The first analysis recomputes the harmonic subspace tests, the exclusion fraction and its bounds using the 16 missing labels. The second reads `Screen-A.zip` through `Screen-G.zip`, `Material-catalog.zip` and `5M-SSCHA.zip` for the [wave-vector comparison](../screening/candidate_frequencies.csv). Both produce CSV files under `outputs/`. See the [column definitions](data-dictionary.md#frequencies-at-a-specified-wave-vector) for the sampling conventions.

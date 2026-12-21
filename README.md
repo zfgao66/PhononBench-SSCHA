@@ -45,13 +45,15 @@ In the external Γ set, harmonic screening discards 47 of 133 structures with po
 
 [Task assignments](data/splits/tasks.csv) and [training IDs](data/splits/training_ids.csv) specify each fit. The external Γ fit uses 21 pilot labels. The path model uses up to 64 converged pilot labels and excludes the query metal pair. The [input-only table](benchmark/inputs.csv) omits the target frequencies.
 
+The [harmonic subspace table](benchmark/gamma_sectors.csv) shows why the model predicts a matrix. Five structures have a negative direction in the full SSCHA Hessian even though both diagonal blocks pass when the originally soft modes are separated from the rest.
+
 Download the [paired benchmark](https://github.com/zfgao66/PhononBench-SSCHA/releases/download/v1.0.0/PhononBench-SSCHA.zip) (554 MiB) and [candidate CIFs](https://github.com/zfgao66/PhononBench-SSCHA/releases/download/v1.0.0/Material-catalog.zip) (1.4 MiB) directly. The same files can be retrieved from the repository root.
 
 ```bash
 python scripts/download.py --group core --group catalog
 ```
 
-The downloader verifies [SHA-256 checksums](SHA256SUMS.txt). The [release guide](docs/reproduce.md) lists separate downloads for the force ensembles, InvDesFlow-AL, SuperconGNN, explicit SSCHA and PBE calculations.
+Run the same command again to resume an interrupted transfer. The downloader verifies [SHA-256 checksums](SHA256SUMS.txt). The [release guide](docs/reproduce.md) lists separate downloads for the force ensembles, InvDesFlow-AL, SuperconGNN, explicit SSCHA and PBE calculations.
 
 ## Training
 
@@ -73,7 +75,7 @@ The [plotting script](scripts/reproduce_figures.py) and [source data](figures) r
 
 ![The frequency errors and lowest phonon branches of CaNa₂H₂₄ and NaSc₂H₂₄ at 300 GPa](figures/fig2-dispersion.png)
 
-Of [2,276 screening records](screening/all_structures.csv), 777 pass the harmonic threshold directly. The correction retains [82 further records](screening/generated.csv) spanning 63 formulas. Of these, 81 have a strictly positive corrected minimum. YH₆ (G0633) remains at −0.067 THz, inside the tolerance. The [24 ordered substitutions](screening/substitutions.csv) are reported separately.
+Of [2,276 screening records](screening/all_structures.csv), 777 pass the harmonic threshold directly. The correction retains [82 further records](screening/generated.csv) spanning 63 formulas. Of these, 81 have a strictly positive corrected minimum. YH₆ (G0633) remains at −0.067 THz, inside the tolerance. [Wave-vector comparisons](screening/candidate_frequencies.csv) give the predicted frequency at the original harmonic minimum and explicit 5M SSCHA calculations where available. For KYH₁₉ the prediction at K is +5.53 THz, while the minimum moves close to Γ at +0.23 THz. The [24 ordered substitutions](screening/substitutions.csv) are reported separately.
 
 ## Verification
 
