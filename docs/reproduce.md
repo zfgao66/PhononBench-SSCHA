@@ -81,3 +81,15 @@ python scripts/candidate_frequencies.py
 ```
 
 The first analysis recomputes the harmonic subspace tests, the exclusion fraction and its bounds using the 16 missing labels. The second reads `Screen-A.zip` through `Screen-G.zip`, `Material-catalog.zip` and `5M-SSCHA.zip` for the [wave-vector comparison](../screening/candidate_frequencies.csv). Both produce CSV files under `outputs/`. See the [column definitions](data-dictionary.md#frequencies-at-a-specified-wave-vector) for the sampling conventions.
+
+## Residual forces at fixed trial distribution
+
+```bash
+python scripts/download.py --group core
+python scripts/download.py --file Benchmark-ensembles.zip
+python scripts/gamma_stationarity.py
+```
+
+The [stationarity table](../benchmark/gamma_stationarity.csv) checks the fitted variational equations for the 191 external Γ references. It uses the independent validation pairs and both SSCHA estimators, with no refitting. The harmonic screen rejects 47 out of 133 cross-product passes. Requiring positive frequencies for both products, with and without the shift by the force-averaged residual, leaves 130 passes. Of these, the harmonic screen rejects 44. This is a sensitivity check on a finite-sample, fixed-potential reference.
+
+The root-mean-square dimensionless residual `eta` is below 0.10 in all 47 reversals. A precise force average can nevertheless resolve a small difference from stationarity. The column `any_Holm_005` flags 189 of 191 structures with at least one such trial multiplet, including all 47 reversals. The standard errors here condition on the fitted distribution. They exclude uncertainty from SSCHA optimization and the choice of potential. For the 104 harmonic rejections, `soft_t` is the trace per mode of the residual in the originally rejected subspace divided by its paired standard error. Its magnitude exceeds three for 11 of the 47 reversals. The four signed frequencies, in THz, are tabulated before and after adding the residual to each fixed response. The shifted values are diagnostics only.

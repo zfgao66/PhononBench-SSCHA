@@ -19,6 +19,42 @@ def read(path):
 
 
 class PaperTests(unittest.TestCase):
+    def test_variational_residuals(self):
+        rows = read("benchmark/gamma_stationarity.csv")
+        baseline = {
+            r["structure_id"]: r
+            for r in read("benchmark/index.csv")
+            if r["subset"] == "external" and r["has_reference"] == "1"
+        }
+        self.assertEqual(len(rows), 191)
+        self.assertEqual({r["structure_id"] for r in rows}, set(baseline))
+        keys = (
+            "cross_THz",
+            "ordinary_THz",
+            "cross_shifted_THz",
+            "ordinary_shifted_THz",
+        )
+        passes = [r for r in rows if min(float(r[k]) for k in keys) > 0]
+        self.assertEqual(len(passes), 130)
+        robust = [
+            r for r in passes if float(baseline[r["structure_id"]]["harm_THz"]) < -0.1
+        ]
+        self.assertEqual(len(robust), 44)
+        self.assertEqual(
+            sum(
+                float(baseline[r["structure_id"]]["harm_THz"]) < -1
+                and min(float(r[k]) for k in keys) > 1
+                for r in robust
+            ),
+            40,
+        )
+        for r in rows:
+            original = baseline[r["structure_id"]]
+            self.assertAlmostEqual(
+                float(r["cross_THz"]), float(original["cross_THz"]), places=6
+            )
+            self.assertEqual(original["harmonic_miss"], r["harmonic_miss"])
+
     def test_frozen_ids(self):
         rows = read("benchmark/index.csv")
         self.assertEqual(len(rows), 549)

@@ -47,6 +47,8 @@ In the external Γ set, harmonic screening discards 47 of 133 structures with po
 
 The [harmonic subspace table](benchmark/gamma_sectors.csv) shows why the model predicts a matrix. Five structures have a negative direction in the full SSCHA Hessian even though both diagonal blocks pass when the originally soft modes are separated from the rest.
 
+The [stationarity checks](benchmark/gamma_stationarity.csv) repeat the comparison using both cubic products and a perturbation of the variational equation. Of 130 structures passing all four tests, the harmonic screen excludes 44. See the [protocol and limitations](docs/reproduce.md#residual-forces-at-fixed-trial-distribution).
+
 Download the [paired benchmark](https://github.com/zfgao66/PhononBench-SSCHA/releases/download/v1.0.0/PhononBench-SSCHA.zip) (554 MiB) and [candidate CIFs](https://github.com/zfgao66/PhononBench-SSCHA/releases/download/v1.0.0/Material-catalog.zip) (1.4 MiB) directly. The same files can be retrieved from the repository root.
 
 ```bash
