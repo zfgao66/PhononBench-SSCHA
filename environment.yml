@@ -1,0 +1,13 @@
+name: phononbench-sscha
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - numpy==2.2.6
+      - scipy==1.18.1
+      - ase==3.25.0
+      - spglib==2.8.0
+      - phonopy==4.14.0
+      - matplotlib==3.11.2

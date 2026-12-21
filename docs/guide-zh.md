@@ -1,6 +1,31 @@
 # PhononBench-SSCHA 使用说明
 
-本数据集配套论文 *Recovering Hydride Superconductor Candidates Missed by Harmonic Screening*。作者依次为 Ze-Feng Gao、Lei Wang 和 Zhong-Yi Lu。论文引用的是 [v1.0.0 公开版本](https://github.com/zfgao66/PhononBench-SSCHA/releases/tag/v1.0.0)。
+本数据集配套论文 *Recovering Candidate Superconducting Hydrides Missed by Harmonic Screening*。作者依次为 Ze-Feng Gao、Lei Wang 和 Zhong-Yi Lu。论文引用的是 [v1.0.0 公开版本](https://github.com/zfgao66/PhononBench-SSCHA/releases/tag/v1.0.0)。
+
+## 安装与预测
+
+在仓库根目录运行下面的命令。6 个示例均使用 300 GPa 下预先计算的力响应，CPU 即可运行。
+
+```bash
+conda env create -f environment.yml
+conda activate phononbench-sscha
+python -m phononbench_sscha.inference --case CaNap300_5M
+python -m phononbench_sscha.inference --case all
+```
+
+[模型说明](model.md)列出了每个算例的最低频率。CaNa₂H₂₄ 的谐波最低值为 −17.9035 THz，修正值为 +0.3907 THz，程序会建议进一步做显式 SSCHA。新结构需要先计算谐波力常数和量子位移的力响应。
+
+## 复现论文
+
+```bash
+python scripts/reproduce_figures.py
+python scripts/reproduce_screening.py
+python -m unittest discover -s tests -v
+```
+
+上述命令可直接重画[正文三幅图](../figures)，重建候选清单，并运行测试。下载核心包后，还可以运行 `python -m phononbench_sscha.fit` 重拟合冻结系数，或用 `python -m phononbench_sscha.verify_paths` 检查全部 230 条色散预测。
+
+在 300 GPa 的 207 个独立 Γ 点任务中，191 个有收敛参考。通过 SSCHA 判据的 133 个结构里，有 47 个被谐波筛掉，涉及 41 种金属对。这一比例只对应这个结构族的 Γ 点。色散组的 99 个收敛任务来自 168 个谐波未通过的结构，其中 92 个也在 Γ 点组中。两组不可相加。
 
 ## 先按研究问题选文件
 
@@ -17,7 +42,7 @@ WC 和 JLU 是两套高压读出模型在指定结构上预测的温度，单位
 
 ## 下载与校验
 
-直接下载 GitHub 的源码包可以取得主要表格、脚本和 LaSc₂H₂₄ 示例。大型数据文件单列在版本发布页。解压源码包后，在含 README.md 的目录中运行以下命令。
+直接下载 GitHub 的源码包可以取得主要表格、脚本、6 组力响应和 LaSc₂H₂₄ 的 Γ 点示例。大型数据文件单列在版本发布页。解压源码包后，在含 README.md 的目录中运行以下命令。
 
 ```bash
 python scripts/download.py --list

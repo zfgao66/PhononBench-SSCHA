@@ -1,4 +1,7 @@
 /downloads/
+/outputs/
 __pycache__/
 *.pyc
 *.part
+.venv/
+.ruff_cache/

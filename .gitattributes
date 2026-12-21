@@ -1,4 +1,5 @@
 * text=auto eol=lf
 *.npz -text
-*.cif -text
+*.cif -text -diff
 *.zip -text
+*.png -text -diff
