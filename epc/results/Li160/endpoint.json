@@ -1,0 +1,30 @@
+{
+  "key": "Li160",
+  "ensemble": "Li06",
+  "N": 1536,
+  "P_BO": 172.4805668313536,
+  "P_var": 177.83773719218598,
+  "pressure_error": 0.11365943416986045,
+  "largest_projected_mean_force_norm": 5.036283374124429e-19,
+  "force_atom": 2,
+  "force_vec": [
+    -2.6327872172165462e-20,
+    4.975465649998515e-19,
+    -7.345584420967565e-20
+  ],
+  "force_se": [
+    7.709826014895112e-20,
+    3.1304922160096174e-19,
+    8.141414533091048e-20
+  ],
+  "min_ordinary": 8.865055001007148,
+  "min_cross": 9.006843948031811,
+  "lower_ordinary": 8.028932819033411,
+  "lower_cross": 8.25406719840364,
+  "n_groups": 36,
+  "n_multiplet_flags": 2,
+  "hold_flags": 0,
+  "raw_criterion": "positive",
+  "converged": true,
+  "assignment": "unresolved"
+}

@@ -2,7 +2,7 @@
 
 PhononBench-SSCHA predicts how nuclear quantum motion and anharmonicity change the phonon spectrum of a compressed hydride. The model combines a harmonic dynamical matrix with forces from a 64-configuration probe. It selects structures with imaginary harmonic modes for explicit stochastic self-consistent harmonic approximation (SSCHA) calculations.
 
-This repository accompanies *Recovering Candidate Superconducting Hydrides Missed by Harmonic Screening* by Ze-Feng Gao, Lei Wang and Zhong-Yi Lu. It includes the matrix regression, frozen coefficients, training IDs, six CPU examples, candidate tables and scripts for reproducing the figures. The [v1.0.0 release](https://github.com/zfgao66/PhononBench-SSCHA/releases/tag/v1.0.0) contains the complete benchmark and supporting calculations. [中文说明](docs/guide-zh.md)
+This repository accompanies *Recovering Candidate Superconducting Hydrides Missed by Harmonic Screening* by Ze-Feng Gao, Lei Wang and Zhong-Yi Lu. It includes the matrix regression, frozen coefficients, training IDs, six CPU examples, candidate tables and scripts for reproducing the figures. The [v1.0.0 release](https://github.com/zfgao66/PhononBench-SSCHA/releases/tag/v1.0.0) contains the original paired benchmark and supporting calculations. Version 1.1.0 adds [two first-principles follow-ups](epc) to the source tree. [中文说明](docs/guide-zh.md)
 
 ## Installation
 
@@ -41,13 +41,13 @@ The [benchmark index](benchmark/index.csv) covers 549 tasks for 326 structure ID
 | External Γ, MatterSim-5M | 207 | 191 | 1.975 | 1.221 |
 | Dispersion, MatterSim-5M | 230 | 99 | 1.672 | 0.858 |
 
-In the external Γ set, harmonic screening discards 47 of 133 structures with positive SSCHA results. These 47 structures span 41 metal pairs. This count describes the zone center of one hydride family at 300 GPa. The 99 converged path calculations come from 168 harmonic rejections. The two sets share 92 structure IDs.
+In the external Γ set, harmonic screening discards 47 of 133 structures with positive SSCHA results. These 47 structures span 41 metal pairs. Requiring positive minima under all four [product and residual checks](docs/reproduce.md) leaves 44 harmonic rejections among 130 passes. This count describes the zone center of one hydride family at 300 GPa. The 99 converged path calculations come from 168 harmonic rejections. The two sets share 92 structure IDs.
 
 [Task assignments](data/splits/tasks.csv) and [training IDs](data/splits/training_ids.csv) specify each fit. The external Γ fit uses 21 pilot labels. The path model uses up to 64 converged pilot labels and excludes the query metal pair. The [input-only table](benchmark/inputs.csv) omits the target frequencies.
 
 The [harmonic subspace table](benchmark/gamma_sectors.csv) shows why the model predicts a matrix. Five structures have a negative direction in the full SSCHA Hessian even though both diagonal blocks pass when the originally soft modes are separated from the rest.
 
-The [stationarity checks](benchmark/gamma_stationarity.csv) repeat the comparison using both cubic products and a perturbation of the variational equation. Of 130 structures passing all four tests, the harmonic screen excludes 44. See the [protocol and limitations](docs/reproduce.md#residual-forces-at-fixed-trial-distribution).
+The [stationarity checks](benchmark/gamma_stationarity.csv) repeat the comparison using both cubic products and a perturbation of the variational equation. Of 130 structures passing all four tests, the harmonic screen excludes 44. Among 124 with positive lower [sampling bounds](benchmark/gamma_intervals.csv) in all four, it excludes 38. See the [protocol and limitations](docs/reproduce.md#residual-forces-at-fixed-trial-distribution).
 
 Download the [paired benchmark](https://github.com/zfgao66/PhononBench-SSCHA/releases/download/v1.0.0/PhononBench-SSCHA.zip) (554 MiB) and [candidate CIFs](https://github.com/zfgao66/PhononBench-SSCHA/releases/download/v1.0.0/Material-catalog.zip) (1.4 MiB) directly. The same files can be retrieved from the repository root.
 
@@ -79,6 +79,19 @@ The [plotting script](scripts/reproduce_figures.py) and [source data](figures) r
 
 Of [2,276 screening records](screening/all_structures.csv), 777 pass the harmonic threshold directly. The correction retains [82 further records](screening/generated.csv) spanning 63 formulas. Of these, 81 have a strictly positive corrected minimum. YH₆ (G0633) remains at −0.067 THz, inside the tolerance. [Wave-vector comparisons](screening/candidate_frequencies.csv) give the predicted frequency at the original harmonic minimum and explicit 5M SSCHA calculations where available. For KYH₁₉ the prediction at K is +5.53 THz, while the minimum moves close to Γ at +0.23 THz. The [24 ordered substitutions](screening/substitutions.csv) are reported separately.
 
+## First-principles checks
+
+The [two-candidate follow-up](epc) includes PBE forces, independent SSCHA samples and the electronic matrix elements for cubic LiH₆ and SrH₁₀. The [summary](epc/results/summary.csv) distinguishes the model temperatures from the [free-energy curvatures](epc/results/sampled_sectors.csv). At the densest electronic and momentum meshes the unstable harmonic subspaces carry 42.85% and 10.40% of the [projected electronic trace](epc/results/electronic_trace.csv), respectively, at 0.020 Ry broadening. These percentages are not fractions of the electron–phonon coupling constant.
+
+On the [directly sampled grid](epc/results/Li160/refit_intervals.csv), all eight LiH₆ wave vectors have positive nontranslational frequencies after reoptimization. The [conditional gap solutions](epc/results/Li160/conditional_gaps.csv) give 405.6 and 392.0 K at μ* = 0.10 and 0.13 for the static 160 GPa volume. The independent trial distribution has two detectable residuals, and the [interpolation tests](epc/results/Li160/refit_meshes.csv) disagree on the denser grids. The finite-grid solutions do not establish a stable phase or a converged transition temperature.
+
+```bash
+python -m pip install -r epc/requirements.txt
+python epc/reproduce.py --check
+```
+
+See [the PBE workflow](epc/README.md) to rebuild the Hessians, repeat the pressure readouts and inspect the geometry and convergence tests. The [temperature training audit](screening/temperature_overlap.csv) lists catalog entries that share composition, pressure and space group with records used by either temperature regression.
+
 ## Verification
 
 ```bash
@@ -104,8 +117,8 @@ If you use these data or models, please cite the version you used. A [CITATION.c
   author = {Gao, Ze-Feng and Wang, Lei and Lu, Zhong-Yi},
   title  = {{PhononBench-SSCHA}: Paired phonon data for high-pressure hydrides},
   year   = {2026},
-  note   = {Dataset and code, version 1.0.0},
-  url    = {https://github.com/zfgao66/PhononBench-SSCHA/releases/tag/v1.0.0}
+  note   = {Dataset and code, version 1.1.0},
+  url    = {https://github.com/zfgao66/PhononBench-SSCHA/releases/tag/v1.1.0}
 }
 ```
 

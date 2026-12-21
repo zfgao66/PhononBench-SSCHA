@@ -1,0 +1,5 @@
+material,ensemble,role,previous,seed,samples,atoms,kmesh,initial_fraction,effective_samples
+Sr300,Sr01,initial displacement sample,,7126601,24,88,3 3 3,0.6,
+Sr300,Sr02,optimization,Sr01/initial,7126602,64,88,4 4 4,,34.15742182465074
+Sr300,Sr03,optimization,Sr02/min,7126603,128,88,4 4 4,,117.18358302949824
+Sr300,Sr04,independent final check,Sr03/min,7126604,256,88,4 4 4,,

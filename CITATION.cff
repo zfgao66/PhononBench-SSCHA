@@ -12,8 +12,8 @@ authors:
   - family-names: Lu
     given-names: Zhong-Yi
     affiliation: "School of Physics, Renmin University of China, Beijing, China"
-version: "1.0.0"
-url: "https://github.com/zfgao66/PhononBench-SSCHA/releases/tag/v1.0.0"
+version: "1.1.0"
+url: "https://github.com/zfgao66/PhononBench-SSCHA/releases/tag/v1.1.0"
 repository-code: "https://github.com/zfgao66/PhononBench-SSCHA"
 keywords:
   - hydrides

@@ -1,0 +1,21 @@
+{
+  "independent_assignment": "unresolved",
+  "accepted_refits": true,
+  "refit_lowest_bound_THz": 8.64865709434357,
+  "lowest_central_THz": {
+    "fixed_ordinary": 8.865055001007148,
+    "fixed_cross": 9.006843948031811,
+    "refit_ordinary": 9.377529968592764,
+    "refit_auxiliary": 13.53916270400055
+  },
+  "fixed_volume_two_checks_positive": false,
+  "conditional_gap_prerequisites": true,
+  "min_ess_fraction": 0.9843062152380275,
+  "all_spectra_positive": false,
+  "conditional_meshes": [
+    "q2",
+    "q4",
+    "q4k16",
+    "q6k18"
+  ]
+}

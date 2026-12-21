@@ -1,0 +1,3 @@
+## Scope of the final samples
+
+The original two-candidate calculation budget was closed at 05:58 UTC on 21 December 2026 while the Li05 and Sr04 configurations were still running. These two independent samples are the endpoints regardless of the result. Sr04 is the last population of SrH10. The sign criteria and the original distributions are unchanged. A failed stationarity check remains unresolved. The original sign assignments are preserved. A subsequent Li-only follow-up is specified in [li_followup.md](li_followup.md). It adds an independent population and a [same-sample variational check](variational_check.md) and does not replace the original study.

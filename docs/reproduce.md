@@ -88,8 +88,19 @@ The first analysis recomputes the harmonic subspace tests, the exclusion fractio
 python scripts/download.py --group core
 python scripts/download.py --file Benchmark-ensembles.zip
 python scripts/gamma_stationarity.py
+python scripts/gamma_intervals.py
 ```
 
 The [stationarity table](../benchmark/gamma_stationarity.csv) checks the fitted variational equations for the 191 external Γ references. It uses the independent validation pairs and both SSCHA estimators, with no refitting. The harmonic screen rejects 47 out of 133 cross-product passes. Requiring positive frequencies for both products, with and without the shift by the force-averaged residual, leaves 130 passes. Of these, the harmonic screen rejects 44. This is a sensitivity check on a finite-sample, fixed-potential reference.
 
 The root-mean-square dimensionless residual `eta` is below 0.10 in all 47 reversals. A precise force average can nevertheless resolve a small difference from stationarity. The column `any_Holm_005` flags 189 of 191 structures with at least one such trial multiplet, including all 47 reversals. The standard errors here condition on the fitted distribution. They exclude uncertainty from SSCHA optimization and the choice of potential. For the 104 harmonic rejections, `soft_t` is the trace per mode of the residual in the originally rejected subspace divided by its paired standard error. Its magnitude exceeds three for 11 of the 47 reversals. The four signed frequencies, in THz, are tabulated before and after adding the residual to each fixed response. The shifted values are diagnostics only.
+
+The [sampling intervals](../benchmark/gamma_intervals.csv) are reconstructed directly from the same archived validation forces. The CPU calculation deletes one of eight equally sized blocks of displacement pairs in turn. Each cross product still uses all distinct pairs in the retained sample. On each replicate we recompute the two products and their residual-shifted versions. We take the jackknife standard error of the lowest eigenvalue in THz², multiply it by the two-sided 95% Student critical value with seven degrees of freedom, then transform the endpoints by the signed square root. All four lower bounds are positive for 124 structures, with 38 harmonic rejections. These are pointwise intervals conditional on each trial distribution. They exclude uncertainty from the optimizer and from the potential.
+
+## PBE response and force checks
+
+The [v1.1.0 supplement](../epc) keeps its small input archives directly in the repository. They are independent of the 24 original release archives. `python epc/reproduce.py --check` performs the mesh, projection and sign checks in the [follow-up instructions](../epc/README.md). Add `--all-populations --response` to reconstruct the stored static Hessians and evaluate the fourth-order sensitivity.
+
+Add `--full` to include all eight electronic broadenings and to reproduce every row in the [conditional gap table](../epc/results/Li160/conditional_gaps.csv). An excluded spectrum has no corresponding gap solution. Check the [interpolation table](../epc/results/Li160/refit_meshes.csv) for the signed minima and the [independent decision](../epc/results/Li160/endpoint.json) for residuals in the trial distribution.
+
+The [temperature overlap audit](../scripts/temperature_overlap.py) reads the registry of 840 labeled training examples from the original SuperconGNN-HP archive. It deliberately excludes anchors and external test examples. The [temperature replay](../epc/pressure_replay.py) verifies the PBE geometry hashes against the archived graph features and uses the original frozen readout weights.

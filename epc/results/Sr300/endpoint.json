@@ -1,0 +1,30 @@
+{
+  "key": "Sr300",
+  "ensemble": "Sr04",
+  "N": 256,
+  "P_BO": 312.0668228866596,
+  "P_var": 318.3365460489048,
+  "pressure_error": 0.19692923239241844,
+  "largest_projected_mean_force_norm": 0.03456856681646347,
+  "force_atom": 5,
+  "force_vec": [
+    0.01995817135698474,
+    0.019958171356984748,
+    -0.01995817135698475
+  ],
+  "force_se": [
+    0.003783147341685374,
+    0.0037831473416853746,
+    0.0037831473416853746
+  ],
+  "min_ordinary": 6.70396243016004,
+  "min_cross": 7.232576205544454,
+  "lower_ordinary": 6.2865933718714455,
+  "lower_cross": 6.90964723434084,
+  "n_groups": 58,
+  "n_multiplet_flags": 1,
+  "hold_flags": 0,
+  "raw_criterion": "positive",
+  "converged": true,
+  "assignment": "unresolved"
+}

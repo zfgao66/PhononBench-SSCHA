@@ -1,0 +1,8 @@
+material,ensemble,role,previous,seed,samples,atoms,kmesh,initial_fraction,effective_samples
+Li160,Li01,initial displacement sample,,7126301,32,56,4 4 4,0.55,
+Li160,Li02,optimization,Li01/initial,7126302,64,56,4 4 4,,39.813738142113706
+Li160,Li03,optimization,Li02/min,7126303,128,56,6 6 6,,103.56358185387039
+Li160,Li04,split-sample audit followed by optimization,Li03/min,7126304,384,56,6 6 6,,318.5058650289475
+Li160,Li05,"endpoint of original study, then optimization for the Li-only follow-up",Li04/min,7126305,512,56,6 6 6,,494.6297178907739
+Li160,Li06,independent Li-only confirmation and same-sample variational check,Li05/min,7126306,1536,56,6 6 6,,
+Li160,LiC1,112-atom cell sensitivity at transferred trial distribution,Li04/samples,7126401,128,112,4 4 4,,

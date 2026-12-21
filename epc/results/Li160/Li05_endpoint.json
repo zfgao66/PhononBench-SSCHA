@@ -1,0 +1,30 @@
+{
+  "key": "Li160",
+  "ensemble": "Li05",
+  "N": 512,
+  "P_BO": 172.49269489068615,
+  "P_var": 177.7450105966346,
+  "pressure_error": 0.1779378361440002,
+  "largest_projected_mean_force_norm": 7.262509698693384e-19,
+  "force_atom": 6,
+  "force_vec": [
+    -7.229602670012802e-19,
+    1.3848657815362828e-20,
+    6.765455084697043e-20
+  ],
+  "force_se": [
+    6.490237750290285e-19,
+    1.2950974297362027e-19,
+    1.3968082470120258e-19
+  ],
+  "min_ordinary": 9.23758088106936,
+  "min_cross": 10.188886913931485,
+  "lower_ordinary": -7.617905825649081,
+  "lower_cross": -5.761274816025377,
+  "n_groups": 36,
+  "n_multiplet_flags": 1,
+  "hold_flags": 0,
+  "raw_criterion": "unresolved",
+  "converged": true,
+  "assignment": "unresolved"
+}
